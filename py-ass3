@@ -1,0 +1,94 @@
+Bank Account Class
+Aim: Create a class with deposit, withdraw and display balance methods.
+Program:
+class BankAccount:
+    def __init__(self, balance):
+        self.balance = balance
+    def deposit(self, amount):
+        self.balance += amount
+        print("Amount deposited:", amount)
+    def withdraw(self, amount):
+        if amount <= self.balance:
+            self.balance -= amount
+            print("Amount withdrawn:", amount)
+        else:
+            print("Insufficient balance")
+    def display(self):
+        print("Current Balance:", self.balance)
+b = BankAccount(5000)
+b.deposit(2000)
+b.withdraw(1000)
+b.display()
+Output:
+Amount deposited: 2000
+Amount withdrawn: 1000
+Current Balance: 6000
+Library Management System (OOP)
+Aim: Add/remove books, issue and return books.
+Program:
+class Library:
+    def __init__(self):
+        self.books = ["Python", "Java", "C++"]
+    def add_book(self, book):
+        self.books.append(book)
+        print(book, "added successfully")
+    def remove_book(self, book):
+        if book in self.books:
+            self.books.remove(book)
+            print(book, "removed successfully")
+        else:
+            print("Book not found")
+    def issue_book(self, book):
+        if book in self.books:
+            self.books.remove(book)
+            print(book, "issued successfully")
+        else:
+            print("Book not available")
+    def return_book(self, book):
+        self.books.append(book)
+        print(book, "returned successfully")
+    def display(self):
+        print("Available Books:", self.books)
+l = Library()
+l.display()
+l.add_book("HTML")
+l.issue_book("Python")
+l.return_book("Python")
+l.remove_book("Java")
+l.display()
+Output:
+Available Books: ['Python', 'Java', 'C++']
+HTML added successfully
+Python issued successfully
+Python returned successfully
+Java removed successfully
+Available Books: ['C++', 'HTML', 'Python']
+Calculator Class with Exception Handling
+Aim: Create a calculator using exception handling.
+Program:
+class Calculator:
+    def add(self, a, b):
+        return a + b
+    def subtract(self, a, b):
+        return a - b
+    def multiply(self, a, b):
+        return a * b
+    def divide(self, a, b):
+        try:
+            return a / b
+        except ZeroDivisionError:
+            return "Cannot divide by zero"
+c = Calculator()
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+print("Addition:", c.add(a, b))
+print("Subtraction:", c.subtract(a, b))
+print("Multiplication:", c.multiply(a, b))
+print("Division:", c.divide(a, b))
+Output:
+Enter first number: 20
+Enter second number: 5
+Addition: 25
+Subtraction: 15
+Multiplication: 100
+Division: 4.0
