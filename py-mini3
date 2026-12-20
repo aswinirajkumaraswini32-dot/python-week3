@@ -1,0 +1,52 @@
+Billing System (OOP-Based)
+Aim: Develop a billing system using Product and Bill classes with tax calculation and tabular bill display.
+Program:
+class Product:
+    def __init__(self, name, price, quantity):
+        self.name = name
+        self.price = price
+        self.quantity = quantity
+    def total(self):
+        return self.price * self.quantity
+class Bill:
+    def __init__(self):
+        self.products = []
+    def add_product(self, product):
+        self.products.append(product)
+    def display_bill(self):
+        subtotal = 0
+        print("\n----------- BILL -----------")
+        print("Product\tPrice\tQty\tTotal")
+        for p in self.products:
+            amount = p.total()
+            subtotal += amount
+            print(p.name, "\t", p.price, "\t",
+                  p.quantity, "\t", amount)
+        tax = subtotal * 0.05
+        final_total = subtotal + tax
+        print("----------------------------")
+        print("Subtotal:", subtotal)
+        print("Tax (5%):", tax)
+        print("Final Amount:", final_total)
+        print("----------------------------")
+# Creating products
+p1 = Product("Pen", 10, 5)
+p2 = Product("Book", 50, 2)
+p3 = Product("Pencil", 5, 4)
+# Creating bill
+b = Bill()
+b.add_product(p1)
+b.add_product(p2)
+b.add_product(p3)
+b.display_bill()
+Output:
+----------- BILL -----------
+Product  Price  Qty  Total
+Pen       10     5     50
+Book      50     2     100
+Pencil     5     4     20
+----------------------------
+Subtotal: 170
+Tax (5%): 8.5
+Final Amount: 178.5
+----------------------------
